@@ -1,0 +1,19 @@
+MOS Characteristic Curves
+.include models-180nm.txt
+vdd source gnd dc 1.8
+vsd source drain dc 1.8 
+vsg source gate dc 0
+vsb source base dc 0
+MP1 drain gate source source cmosp L=0.18U W=7U
+  
+.dc vsd 0 1.8 0.01 vsg 0.6 1.0 0.2
+.control
+run   							
+plot abs(i(vsd)) vs v(source)-v(drain) xlabel 'Source-Drain Voltage(Vsd)' ylabel 'Drain current(Id)' title 'PMOS Id-Vsgdcharacteristics'
+
+print abs(i(vsd))
+
+set filetype=ascii
+write q1b.txt abs(i(vsd))
+.endc 
+.end

@@ -1,0 +1,38 @@
+* Q2: CMOS Inverter DC Analysis
+.include models-180nm.txt
+
+VDD vdd gnd dc 1.8
+VBIAS vbias gnd dc 0
+VSINE vin vbias dc 0
+
+MP1 vdd vin vout vdd cmosp L=0.18U W=7U
+MN1 vout vin gnd gnd cmosn L=0.18U W=2U
+
+* Load capacitor
+CL vout gnd 250f
+
+* DC Analysis: Sweep VBIAS from 0 to 1.8V
+.dc VBIAS 0 1.8 0.01
+
+.control
+run
+
+plot v(vout) vs v(vbias) xlabel 'VBIAS (V)' ylabel 'VOUT (V)' title 'CMOS Inverter Transfer Characteristic'
+
+
+plot deriv(v(vout)) vs v(vbias) xlabel 'VBIAS (V)' ylabel 'Gain (dVout/dVbias)' title 'CMOS Inverter Gain'
+
+print v(vout) 
+set filetype=ascii
+write q2_vout.txt v(vout) 
+set filetype=ascii
+write q2_dvout.txt deriv(v(vout))
+
+let gain_vec = deriv(v(vout))
+let vbias_vec = v(vbias)
+* Print gain value at 0.9V 
+print gain_vec[90] vbias_vec[90]
+
+.endc 
+
+.end

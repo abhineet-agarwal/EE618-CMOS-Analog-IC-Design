@@ -1,0 +1,115 @@
+magic
+tech sky130A
+timestamp 1756235369
+<< nwell >>
+rect -62 -36 91 131
+<< nmos >>
+rect -6 -125 9 -83
+<< pmos >>
+rect -6 -18 9 109
+<< ndiff >>
+rect -36 -93 -6 -83
+rect -36 -115 -30 -93
+rect -13 -115 -6 -93
+rect -36 -125 -6 -115
+rect 9 -93 39 -83
+rect 9 -115 16 -93
+rect 33 -115 39 -93
+rect 9 -125 39 -115
+<< pdiff >>
+rect -36 56 -6 109
+rect -36 29 -30 56
+rect -13 29 -6 56
+rect -36 -18 -6 29
+rect 9 56 39 109
+rect 9 29 16 56
+rect 33 29 39 56
+rect 9 -18 39 29
+<< ndiffc >>
+rect -30 -115 -13 -93
+rect 16 -115 33 -93
+<< pdiffc >>
+rect -30 29 -13 56
+rect 16 29 33 56
+<< psubdiff >>
+rect 39 -96 72 -83
+rect 39 -113 54 -96
+rect 71 -113 72 -96
+rect 39 -125 72 -113
+<< nsubdiff >>
+rect 39 56 73 109
+rect 39 29 54 56
+rect 71 29 73 56
+rect 39 -18 73 29
+<< psubdiffcont >>
+rect 54 -113 71 -96
+<< nsubdiffcont >>
+rect 54 29 71 56
+<< poly >>
+rect -6 109 9 122
+rect -6 -26 9 -18
+rect -62 -42 9 -26
+rect -62 -63 -54 -42
+rect -14 -63 9 -42
+rect -62 -68 9 -63
+rect -6 -83 9 -68
+rect -6 -138 9 -125
+<< polycont >>
+rect -54 -63 -14 -42
+<< locali >>
+rect -62 122 -34 139
+rect -14 122 91 139
+rect -34 64 -17 119
+rect -34 56 -8 64
+rect -34 29 -30 56
+rect -13 29 -8 56
+rect -34 21 -8 29
+rect 11 56 37 64
+rect 11 29 16 56
+rect 33 29 37 56
+rect -62 -42 -6 -26
+rect -62 -63 -54 -42
+rect -14 -63 -6 -42
+rect -62 -68 -6 -63
+rect 11 -42 37 29
+rect 54 56 71 122
+rect 54 21 71 29
+rect 11 -59 91 -42
+rect -36 -93 -8 -85
+rect -36 -115 -30 -93
+rect -13 -115 -8 -93
+rect -36 -117 -8 -115
+rect -34 -123 -8 -117
+rect 11 -93 37 -59
+rect 11 -115 16 -93
+rect 33 -115 37 -93
+rect 11 -123 37 -115
+rect 54 -96 71 -88
+rect -34 -135 -17 -123
+rect -62 -155 -37 -140
+rect 54 -140 71 -113
+rect -17 -155 91 -140
+rect -62 -157 91 -155
+<< viali >>
+rect -34 119 -14 139
+rect -37 -155 -17 -135
+<< metal1 >>
+rect -62 139 91 147
+rect -62 119 -34 139
+rect -14 119 91 139
+rect -62 109 91 119
+rect -62 108 39 109
+rect -62 -135 91 -125
+rect -62 -155 -37 -135
+rect -17 -155 91 -135
+rect -62 -159 91 -155
+<< labels >>
+rlabel viali -26 127 -26 127 1 VDD
+port 4 n
+rlabel polycont -34 -53 -34 -53 1 A
+port 1 n
+rlabel locali 91 -50 91 -50 7 Y
+port 2 w
+rlabel viali -27 -145 -27 -145 1 VSS
+port 3 n
+<< end >>

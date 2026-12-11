@@ -1,0 +1,36 @@
+* SkyWater PDK
+* Simple inverter
+
+.lib /usr/local/share/pdk/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+
+* Voltage sources
+Vdd vdd gnd DC 1.8
+V1 in gnd pulse(0 1.8 0.5n 20p 20p 1n 2n)
+
+Xnot1 in vdd gnd out not1
+Xnot2 out vdd gnd not1
+
+.param W_pmos=1.28
+.param L=0.15
+.param W_nmos=0.42
+
+* Instantiate inverter
+.subckt not1 a vdd vss y
+XM1 y a vdd vdd sky130_fd_pr__pfet_01v8 l=0.15 w=W_pmos as=2*W_pmos*L ad=2*W_pmos*L ps=2*W_pmos + 4*l pd=2*W_pmos + 4*L
+XM2 y a vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=W_nmos as=2*W_nmos*L ad=2*W_nmos*L ps=2*W_nmos + 4*l pd=2*W_nmos + 4*L
+.ends
+
+.subckt not2 a vdd vss y
+XM3 y a vdd vdd sky130_fd_pr__pfet_01v8 l=0.15 w=W_pmos as=2*W_pmos*L ad=2*W_pmos*L ps=2*W_pmos + 4*l pd=2*W_pmos + 4*L
+XM4 y a vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=W_nmos as=2*W_nmos*L ad=2*W_nmos*L ps=2*W_nmos + 4*l pd=2*W_nmos + 4*L
+XM5 y a vdd vdd sky130_fd_pr__pfet_01v8 l=0.15 w=W_pmos as=2*W_pmos*L ad=2*W_pmos*L ps=2*W_pmos + 4*l pd=2*W_pmos + 4*L
+XM6 y a vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=W_nmos as=2*W_nmos*L ad=2*W_nmos*L ps=2*W_nmos + 4*l pd=2*W_nmos + 4*L
+.ends
+
+* DC Sweep
+.dc V1 0 1.8 0.01
+.control
+run
+plot in out
+wrdata out.csv v(out)
+.endc

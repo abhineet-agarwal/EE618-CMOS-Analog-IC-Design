@@ -1,0 +1,45 @@
+* Q2: CMOS Inverter DC Analysis
+.include models-180nm.txt
+
+VDD vdd gnd dc 1.8
+VBIAS vbias gnd dc 0.9
+VSINE vin vbias sin(0 10m 200k 0 0)
+
+MP1 vdd vin vout vdd cmosp L=0.18U W=7U
+MN1 vout vin gnd gnd cmosn L=0.18U W=2U
+
+* Load capacitor
+CL vout gnd 250f
+
+* DC Analysis: Sweep VBIAS from 0 to 1.8V
+.tran 0.01u 20u
+
+
+.control
+run
+
+plot v(vin) v(vout) vs time xlabel 'Time (s)' ylabel 'Voltage (V)' title 'CMOS Inverter Transient Response'
+
+let vout_max = maximum(v(vout))
+let vout_min = minimum(v(vout))
+let vout_pp = vout_max - vout_min
+print vout_max vout_min vout_pp
+
+let vin_max = maximum(v(vin))
+let vin_min = minimum(v(vin))
+let vin_pp = vin_max - vin_min
+let gain_transient = vout_pp / vin_pp
+print vin_pp gain_transient
+
+let time_data = real(time)
+let vin_data = real(v(vin))
+let vout_data = real(v(vout))
+
+set filetype=ascii
+write q3_vout.txt v(vin) v(vout) 
+write q3_time.txt time_data vin_data vout_data
+
+.endc 
+
+.end
+

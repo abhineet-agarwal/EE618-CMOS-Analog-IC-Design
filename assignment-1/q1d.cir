@@ -1,0 +1,33 @@
+MOS Characteristic Curves
+
+.include models-180nm.txt
+
+vdd drain gnd dc 1.8
+
+vds drain source dc 1.8 
+
+vgs gate source dc 0
+
+MN1 drain gate source gnd cmosn L=0.18U W=2U
+
+  
+
+.dc vds 0 1.8 0.01 vgs 0.6 1.0 0.2
+
+.control
+
+run   							
+
+plot abs(i(vds)) vs v(drain)-v(source) xlabel 'Drain-Source Voltage(Vds)' ylabel 'Drain current(Id)' title 'NMOS Id-Vgs characteristics'
+
+print abs(i(vds))
+
+set filetype=ascii
+
+write q1d.txt abs(i(vds))
+
+.endc 
+
+.end
+
+
